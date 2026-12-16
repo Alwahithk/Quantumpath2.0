@@ -1,0 +1,71 @@
+import { X, Check } from "lucide-react";
+import { PageHero, Button, SectionHeading } from "@/components/ui";
+import { WhyGrid, ProcessSection, CtaSection } from "@/components/sections";
+import { consultationHref } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Why QuantumPath",
+  description:
+    "Explore QuantumPath’s approach to end-to-end software engineering, AI, scalable architecture, security, cloud operations and ongoing support.",
+  path: "/why-quantumpath",
+});
+
+const comparison = [
+  { without: "Separate teams for applications, infrastructure and IT support", with: "A shared plan for software, cloud operations and ongoing support" },
+  { without: "Security handled after an incident", with: "Security built into configuration and routine maintenance" },
+  { without: "Recommendations driven by tools or platforms", with: "Recommendations driven by your operational requirements" },
+  { without: "Knowledge spread across contractors and inboxes", with: "Documented processes supported by AI-assisted workflows" },
+];
+
+export default function WhyPage() {
+  return (
+    <>
+      <PageHero
+        crumbs={[{ label: "Why QuantumPath" }]}
+        eyebrow="Why QuantumPath"
+        title="Your Technology. Our Expertise. Your Business Growth."
+        lead="Bring software engineering, AI development, cloud infrastructure and ongoing IT support together under one delivery plan."
+      >
+        <Button href={consultationHref} size="lg" arrow>
+          Discuss Your Project
+        </Button>
+      </PageHero>
+
+      <section aria-labelledby="differentiators" className="py-16 sm:py-24">
+        <div className="container-qp">
+          <h2 id="differentiators" className="mb-8 text-3xl font-extrabold">What we bring to your project</h2>
+          <WhyGrid />
+        </div>
+      </section>
+
+      <section aria-labelledby="difference-title" className="border-y border-line bg-mist py-16 sm:py-24">
+        <div className="container-qp">
+          <SectionHeading
+            eyebrow="The Difference"
+            title={<span id="difference-title">What changes with one technology partner</span>}
+          />
+          <div className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
+            <ul className="divide-y divide-line">
+              {comparison.map((row) => (
+                <li key={row.with} className="grid sm:grid-cols-2">
+                  <div className="px-5 py-4">
+                    <p className="flex items-center gap-2 text-sm font-bold text-navy"><X aria-hidden className="size-4" />Fragmented IT</p>
+                    <p className="mt-2 text-sm text-slate-text">{row.without}</p>
+                  </div>
+                  <div className="bg-mist px-5 py-4 sm:border-l sm:border-line">
+                    <p className="flex items-center gap-2 text-sm font-bold text-royal"><Check aria-hidden className="size-4" />With QuantumPath</p>
+                    <p className="mt-2 text-sm text-slate-text">{row.with}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <ProcessSection />
+      <CtaSection />
+    </>
+  );
+}

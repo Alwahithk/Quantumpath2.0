@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="QuantumPath">
+<title>QuantumPath</title>
+<defs>
+  <linearGradient id="qp-ring" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="0.55" stop-color="#9CC0FF"/>
+    <stop offset="1" stop-color="#286BFF"/>
+  </linearGradient>
+  <linearGradient id="qp-tail" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#286BFF"/>
+    <stop offset="1" stop-color="#21B9E8"/>
+  </linearGradient>
+</defs>
+<rect width="128" height="128" rx="28" fill="#071B4B"/>
+<path d="M74.90 89.79 A36.0 36.0 0 1 1 89.79 74.90" fill="none" stroke="url(#qp-ring)" stroke-width="13.0" stroke-linecap="round"/><path d="M64.48 64.48 L98.32 98.32" stroke="url(#qp-tail)" stroke-width="13.0" stroke-linecap="round"/><circle cx="110.67" cy="110.67" r="5.46" fill="url(#qp-tail)"/><circle cx="51.52" cy="51.52" r="4.94" fill="url(#qp-ring)" opacity="0.9"/>
+</svg>
