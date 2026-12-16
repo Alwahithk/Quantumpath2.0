@@ -1,59 +1,131 @@
 import Link from "next/link";
-import { ArrowRight, Check, Layers, ShieldCheck, Sparkles, CloudCog, Target, CodeXml, Compass, ClipboardList, Wrench, RefreshCw } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  CodeXml,
+  Compass,
+  ClipboardList,
+  Wrench,
+  RefreshCw,
+  Rocket,
+  Hammer,
+  LifeBuoy,
+} from "lucide-react";
 import type { Service, CloudPlatform } from "@/lib/services";
+import { serviceGroups } from "@/lib/services";
 import { consultationHref } from "@/lib/site";
-import { Button, IconTile, SectionHeading } from "./ui";
+import { Button, IconTile, OrbitOutline, SectionHeading } from "./ui";
 import { Reveal } from "./reveal";
 
-/* ---------- Credibility strip ---------- */
-export function CredibilityStrip() {
-  const items = [
-    { icon: CodeXml, label: "Custom Software Engineering" },
-    { icon: CloudCog, label: "Cloud & Infrastructure Expertise" },
-    { icon: Sparkles, label: "AI-Powered Solutions" },
-    { icon: ShieldCheck, label: "Security-Focused Development" },
-  ];
+/* ---------- Home: one overview of every service area ---------- */
+export function CapabilityGrid() {
+  // Wide cards on the outside corners give the grid an asymmetric, editorial rhythm.
+  const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
   return (
-    <section aria-label="What we bring" className="relative z-10 -mt-6 sm:-mt-10">
-      <div className="container-qp">
-        <ul className="grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)] sm:grid-cols-2 lg:grid-cols-4">
-          {items.map(({ icon: Icon, label }, i) => (
-            <li
-              key={label}
-              className={`flex items-center gap-3.5 px-6 py-5 ${i > 0 ? "border-t border-line sm:border-t-0" : ""} ${
-                i % 2 === 1 ? "sm:border-l" : ""
-              } ${i >= 2 ? "sm:border-t lg:border-t-0" : ""} ${i > 0 ? "lg:border-l" : ""} border-line`}
-            >
-              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-royal/[0.07] text-royal">
-                <Icon aria-hidden className="size-5" />
+    <ul className="grid gap-5 lg:grid-cols-12">
+      {serviceGroups.map(({ id, title, description, icon: Icon, services }, i) => (
+        <li key={id} className={spans[i]}>
+          <Reveal delay={i * 70} className="card card-hover group flex h-full flex-col p-7 sm:p-8">
+            <div className="flex items-start justify-between gap-4">
+              <IconTile>
+                <Icon aria-hidden className="size-6" strokeWidth={1.8} />
+              </IconTile>
+              <span aria-hidden className="font-display text-[13px] font-bold tracking-[0.18em] text-slate-text/60">
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="font-display text-[14.5px] leading-snug font-bold text-navy">{label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+            </div>
+            <h3 className="mt-6 text-[22px] font-extrabold">{title}</h3>
+            <p className="mt-2 text-[15.5px] leading-relaxed text-slate-text">{description}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-mist/60 px-3.5 text-[14px] font-semibold text-navy transition hover:border-electric/40 hover:bg-white hover:text-royal"
+                  >
+                    {service.shortTitle}
+                    <ArrowUpRight aria-hidden className="size-3.5 opacity-60" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ---------- Home: ways to work together ---------- */
+const engagements = [
+  {
+    icon: Rocket,
+    title: "Build something new",
+    text: "Take a web app, mobile app or AI feature from first idea to launch, with design, engineering and hosting planned together.",
+    points: ["Discovery workshop", "Prototype before full build", "Launch and handover plan"],
+    href: "/contact?topic=consultation#enquiry",
+    cta: "Start a new project",
+  },
+  {
+    icon: Hammer,
+    title: "Improve what you have",
+    text: "Modernise an existing application, move it to the cloud, or connect the tools your team already relies on.",
+    points: ["Code and infrastructure review", "Phased improvements", "No big-bang rewrites"],
+    href: "/contact?topic=consultation#enquiry",
+    cta: "Talk about modernisation",
+  },
+  {
+    icon: LifeBuoy,
+    title: "Keep it running",
+    text: "Hand over the day-to-day: monitoring, patching, backups, user support and security upkeep under an agreed scope.",
+    points: ["Agreed response times", "Scheduled maintenance", "Regular status reports"],
+    href: "/contact?service=Managed%20IT%20Support#enquiry",
+    cta: "Ask about ongoing support",
+  },
+];
+
+export function EngagementModels() {
+  return (
+    <ul className="grid gap-5 md:grid-cols-3">
+      {engagements.map(({ icon: Icon, title, text, points, href, cta }, i) => (
+        <li key={title}>
+          <Reveal delay={i * 80} className="flex h-full flex-col rounded-2xl border border-line bg-white p-7">
+            <Icon aria-hidden className="size-7 text-electric" strokeWidth={1.7} />
+            <h3 className="mt-5 text-[20px] font-extrabold">{title}</h3>
+            <p className="mt-2.5 text-[15px] leading-relaxed text-slate-text">{text}</p>
+            <ul className="mt-5 space-y-2 border-t border-line pt-5 text-[14.5px] text-ink/85">
+              {points.map((p) => (
+                <li key={p} className="flex gap-2.5">
+                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-electric" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <Link href={href} className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-6 text-[14.5px] font-semibold text-royal hover:gap-2.5 transition-all">
+              {cta} <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </Reveal>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 /* ---------- Service card ---------- */
-export function ServiceCard({ service, featured = false }: { service: Service; featured?: boolean }) {
+export function ServiceCard({ service }: { service: Service }) {
   const Icon = service.icon;
   return (
-    <article className={`card card-hover group relative flex h-full flex-col p-7 ${featured ? "lg:p-8" : ""}`}>
+    <article className="card card-hover group relative flex h-full flex-col p-7">
       <IconTile>
         <Icon aria-hidden className="size-6" strokeWidth={1.8} />
       </IconTile>
       <h3 className="mt-5 text-[19px] leading-snug font-bold">{service.title}</h3>
       <p className="mt-2.5 text-[15px] leading-relaxed text-slate-text">{service.summary}</p>
-      <ul className="mt-5 space-y-2 text-[14px] text-ink/85">
-        {service.capabilities.slice(0, 3).map((c) => (
-          <li key={c} className="flex gap-2.5">
-            <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-electric" />
-            {c}
-          </li>
-        ))}
-      </ul>
       <div className="mt-auto pt-6">
         <Link
           href={`/services/${service.slug}`}
@@ -81,11 +153,12 @@ export function PlatformMark({ platform, size = "md" }: { platform: CloudPlatfor
   );
 }
 
-export function CloudPlatformCard({ platform, compact = false }: { platform: CloudPlatform; compact?: boolean }) {
+/** Platform card: what we actually manage on that provider (the shared lifecycle is shown once, elsewhere). */
+export function CloudPlatformCard({ platform }: { platform: CloudPlatform }) {
   return (
     <article className="card card-hover flex h-full flex-col overflow-hidden">
-      <div className="relative border-b border-line bg-gradient-to-br from-mist to-white px-7 pt-7 pb-6">
-        <div aria-hidden className="absolute top-0 left-0 h-1 w-full" style={{ background: `linear-gradient(90deg, ${platform.accent}, transparent)` }} />
+      <div aria-hidden className="h-1 w-full" style={{ background: platform.accent }} />
+      <div className="px-7 pt-7">
         <div className="flex items-center gap-4">
           <PlatformMark platform={platform} />
           <div>
@@ -93,23 +166,23 @@ export function CloudPlatformCard({ platform, compact = false }: { platform: Clo
             <p className="text-[13.5px] text-slate-text">{platform.fullName}</p>
           </div>
         </div>
-        <p className="mt-4 text-[14.5px] leading-relaxed text-slate-text">{platform.intro}</p>
+        <p className="mt-5 text-[15px] leading-relaxed text-slate-text">{platform.intro}</p>
       </div>
-      <ul className="flex-1 divide-y divide-line px-7">
+      <ul className="mt-5 flex-1 space-y-3 border-t border-line px-7 pt-5 text-[14.5px] leading-relaxed text-ink/85">
         {platform.areas.map((a) => (
-          <li key={a.title} className="py-3.5">
-            <p className="flex items-center gap-2 text-[14.5px] font-semibold text-navy">
-              <Check aria-hidden className="size-4 text-electric" />
-              {a.title}
-            </p>
-            {!compact && <p className="mt-1 pl-6 text-[13.5px] leading-relaxed text-slate-text">{a.text}</p>}
+          <li key={a.title} className="flex gap-2.5">
+            <Check aria-hidden className="mt-1 size-4 shrink-0 text-electric" />
+            <span>
+              <span className="sr-only">{a.title}: </span>
+              {a.text}
+            </span>
           </li>
         ))}
       </ul>
-      <div className="px-7 pt-2 pb-7">
+      <div className="px-7 pt-5 pb-7">
         <Link
           href={`/contact?service=${encodeURIComponent(platform.enquiryOption)}#enquiry`}
-          className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-royal hover:gap-2.5 transition-all"
+          className="inline-flex min-h-11 items-center gap-1.5 text-[14.5px] font-semibold text-royal hover:gap-2.5 transition-all"
         >
           Discuss your {platform.name} environment <ArrowRight aria-hidden className="size-4" />
         </Link>
@@ -120,30 +193,21 @@ export function CloudPlatformCard({ platform, compact = false }: { platform: Clo
 
 /* ---------- Why QuantumPath ---------- */
 const differentiators = [
-  { icon: CodeXml, title: "End-to-End Software Development", text: "We work with you from discovery and design through development, deployment and maintenance." },
-  { icon: Sparkles, title: "AI-Driven Innovation", text: "We scope AI features around practical tasks and how your teams will use the results." },
-  { icon: Target, title: "Business-Centric Approach", text: "Requirements and priorities guide the solution and the scope of each engagement." },
-  { icon: Layers, title: "Scalable Architecture", text: "We plan for changes in usage, integrations and operations as your business evolves." },
-  { icon: ShieldCheck, title: "Security by Design", text: "Security informs application design, configuration and ongoing maintenance." },
-  { icon: CloudCog, title: "Complete Technology Partnership", text: "Bring software, cloud infrastructure and IT operations together under an agreed scope." },
-  { icon: RefreshCw, title: "Continuous Support", text: "Keep applications and infrastructure maintained as business needs change." },
-  { icon: ClipboardList, title: "Modern Engineering Practices", text: "Document decisions, validate changes and plan releases around operational needs." },
+  { icon: CodeXml, title: "One team, start to finish", text: "Discovery, design, engineering, hosting and support stay with the same people, so nothing is lost in handover." },
+  { icon: Sparkles, title: "Practical AI", text: "AI features are scoped around a real task, your data and how your staff will use the result, not around hype." },
+  { icon: Target, title: "Business-led decisions", text: "Your objectives and budget set the scope. We recommend tools after we understand the problem." },
+  { icon: Layers, title: "Built to grow", text: "Architecture planned for more users, new integrations and changing operations from day one." },
+  { icon: ShieldCheck, title: "Security by design", text: "Access, configuration and patching are part of every build and every maintenance cycle." },
+  { icon: RefreshCw, title: "Support that continues", text: "After launch we monitor, maintain and improve, with priorities reviewed with you on a regular schedule." },
 ];
 
 export function WhyGrid() {
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
       {differentiators.map(({ icon: Icon, title, text }, i) => (
-        <li key={title}>
-          <Reveal delay={i * 60} className="card card-hover h-full p-7">
-            <div className="flex items-start justify-between">
-              <span className="inline-flex size-11 items-center justify-center rounded-xl bg-royal/[0.07] text-royal">
-                <Icon aria-hidden className="size-5.5" strokeWidth={1.9} />
-              </span>
-              <span aria-hidden className="font-display text-[13px] font-bold text-line">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-            </div>
+        <li key={title} className="bg-white">
+          <Reveal delay={i * 60} className="h-full p-7 sm:p-8">
+            <Icon aria-hidden className="size-6 text-electric" strokeWidth={1.8} />
             <h3 className="mt-5 text-[18px] font-bold">{title}</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-slate-text">{text}</p>
           </Reveal>
@@ -155,35 +219,41 @@ export function WhyGrid() {
 
 /* ---------- How we work ---------- */
 const steps = [
-  { n: "01", icon: Compass, title: "Discovery & Consultation", text: "Understand your business objectives, challenges and requirements." },
-  { n: "02", icon: ClipboardList, title: "Planning & Architecture", text: "Agree on the solution, technology choices and delivery roadmap." },
-  { n: "03", icon: Layers, title: "UI/UX Design", text: "Design accessible user experiences or plan operational workflows, depending on the engagement." },
-  { n: "04", icon: Wrench, title: "Development & Integration", text: "Build applications or configure systems and integrate AI, APIs and cloud services as needed." },
-  { n: "05", icon: ShieldCheck, title: "Testing & Deployment", text: "Validate functionality, security, performance and reliability before release." },
-  { n: "06", icon: RefreshCw, title: "Support & Continuous Improvement", text: "Maintain, monitor and improve the solution as the business grows." },
+  { icon: Compass, title: "Discover", text: "Understand your goals, users, constraints and what success looks like." },
+  { icon: ClipboardList, title: "Plan", text: "Agree the solution, technology choices, milestones and budget." },
+  { icon: Layers, title: "Design", text: "Shape the user experience or the operational workflow before building." },
+  { icon: Wrench, title: "Build", text: "Develop and integrate in short cycles you can review along the way." },
+  { icon: ShieldCheck, title: "Launch", text: "Test for function, security and performance, then release with a rollback plan." },
+  { icon: RefreshCw, title: "Improve", text: "Monitor, maintain and keep improving once real users arrive." },
 ];
 
 export function ProcessSection() {
   return (
     <section aria-labelledby="process-title" className="py-20 sm:py-28">
       <div className="container-qp">
-        <SectionHeading
-          eyebrow="How We Work"
-          title={<span id="process-title">A clear path from first conversation to ongoing support</span>}
-          lead="We tailor these six stages to the work, from building a new application to supporting existing systems."
-        />
-        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {steps.map(({ n, icon: Icon, title, text }, i) => (
-            <li key={n} className="relative">
-              <Reveal delay={i * 90} className="card flex h-full gap-4 p-5">
-                <span className="relative z-10 inline-flex size-14 shrink-0 items-center justify-center rounded-2xl border border-royal/15 bg-white text-royal shadow-[var(--shadow-card)]">
-                  <Icon aria-hidden className="size-6" strokeWidth={1.8} />
+        <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+          <SectionHeading
+            align="left"
+            eyebrow="How we work"
+            title={<span id="process-title">Six steps from first call to continuous improvement</span>}
+          />
+          <p className="max-w-sm text-[15.5px] leading-relaxed text-slate-text">
+            The same rhythm applies whether we are building a new product or taking over an existing system.
+          </p>
+        </div>
+        <ol className="relative mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
+          <div aria-hidden className="absolute top-6 right-0 left-0 hidden h-px bg-gradient-to-r from-electric/50 via-electric/20 to-transparent lg:block" />
+          {steps.map(({ icon: Icon, title, text }, i) => (
+            <li key={title} className="relative">
+              <Reveal delay={i * 80}>
+                <span className="relative z-10 inline-flex size-12 items-center justify-center rounded-full border border-electric/25 bg-white text-royal shadow-[var(--shadow-card)]">
+                  <Icon aria-hidden className="size-5" strokeWidth={1.9} />
                 </span>
-                <div className="min-w-0">
-                  <p className="font-display text-[13px] font-extrabold tracking-[0.18em] text-electric">{n}</p>
-                  <h3 className="mt-1 text-[19px] font-bold">{title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-slate-text lg:px-2">{text}</p>
-                </div>
+                <p className="mt-5 font-display text-[12px] font-bold tracking-[0.18em] text-electric">
+                  STEP {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-1 text-[18px] font-bold">{title}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-slate-text">{text}</p>
               </Reveal>
             </li>
           ))}
@@ -193,30 +263,40 @@ export function ProcessSection() {
   );
 }
 
-/* ---------- CTA band ---------- */
-export function CtaSection() {
+/* ---------- CTA band (each page passes its own wording) ---------- */
+export function CtaSection({
+  title = "Have an idea? Let's build something intelligent together.",
+  lead = "Tell us what you want to achieve. We will come back with practical options, a rough plan and the questions worth answering first.",
+  primary = { label: "Discuss Your Project", href: consultationHref },
+  secondary = { label: "Explore Our Services", href: "/services" },
+}: {
+  title?: string;
+  lead?: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string } | null;
+}) {
   return (
     <section aria-labelledby="cta-title" className="pb-20 sm:pb-28">
       <div className="container-qp">
-        <div className="relative overflow-hidden rounded-3xl bg-navy px-7 py-14 text-center sm:px-14 sm:py-20">
-          <div aria-hidden className="grid-bg absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
-          <div aria-hidden className="absolute -top-32 -left-24 size-96 rounded-full bg-royal/40 blur-3xl" />
-          <div aria-hidden className="absolute -right-24 -bottom-40 size-96 rounded-full bg-cyan/20 blur-3xl" />
-          <div className="relative mx-auto max-w-3xl">
-            <h2 id="cta-title" className="text-[28px] leading-tight font-extrabold text-white sm:text-[40px]">
-              Have an Idea? Let&apos;s Build Something Intelligent Together.
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-white/75">
-              Whether you need a custom software application, an AI-powered solution or reliable technology infrastructure,
-              QuantumPath Digital Solutions is ready to help turn your vision into reality.
-            </p>
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button href={consultationHref} variant="light" size="lg" arrow>
-                Discuss Your Project
+        <div className="relative overflow-hidden rounded-3xl bg-navy px-7 py-14 sm:px-14 sm:py-16">
+          <OrbitOutline tone="dark" className="absolute -top-24 -right-24 w-[560px] opacity-90" />
+          <div aria-hidden className="absolute -bottom-40 -left-24 size-96 rounded-full bg-electric/25 blur-3xl" />
+          <div className="relative grid gap-8 lg:grid-cols-[1.4fr_auto] lg:items-center">
+            <div>
+              <h2 id="cta-title" className="text-[28px] leading-tight font-extrabold text-white sm:text-[38px]">
+                {title}
+              </h2>
+              <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-white/75">{lead}</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+              <Button href={primary.href} variant="light" size="lg" arrow>
+                {primary.label}
               </Button>
-              <Button href="/services" variant="outline-light" size="lg">
-                Explore Our Services
-              </Button>
+              {secondary && (
+                <Button href={secondary.href} variant="outline-light" size="lg">
+                  {secondary.label}
+                </Button>
+              )}
             </div>
           </div>
         </div>

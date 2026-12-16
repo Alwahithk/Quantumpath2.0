@@ -1,8 +1,8 @@
-import { Check, Network, KeyRound, Activity, DatabaseBackup, Gauge, CloudUpload } from "lucide-react";
+import { Network, KeyRound, Activity, DatabaseBackup, Gauge, CloudUpload } from "lucide-react";
 import { PageHero, Button, SectionHeading } from "@/components/ui";
 import { CloudPlatformCard, CtaSection } from "@/components/sections";
 import { Reveal } from "@/components/reveal";
-import { cloudPlatforms, getService } from "@/lib/services";
+import { cloudPlatforms } from "@/lib/services";
 import { consultationHref } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,13 +23,11 @@ const lifecycle = [
 ];
 
 export default function CloudSolutionsPage() {
-  const cloud = getService("cloud-infrastructure-management")!;
   return (
     <>
       <PageHero
         crumbs={[{ label: "Cloud Solutions" }]}
-        eyebrow="Cloud Solutions"
-        title="One Technology Partner. Three Major Cloud Platforms."
+        title="One technology partner. Three major cloud platforms."
         lead="We deploy and operate cloud environments for software applications, AI workloads and business systems on AWS, Google Cloud and Microsoft Azure. Our scope includes scalable deployment, secure access, monitoring and ongoing optimization."
       >
         <Button href={consultationHref} size="lg" arrow>
@@ -44,8 +42,7 @@ export default function CloudSolutionsPage() {
         <div className="container-qp">
           <SectionHeading
             eyebrow="Platforms"
-            title={<span id="platforms-title">Platform-specific expertise, one consistent standard</span>}
-            lead="For each platform we cover infrastructure, deployment, security and access, monitoring, backup and recovery, and ongoing optimization."
+            title={<span id="platforms-title">What we manage on each platform</span>}
           />
           <ul className="mt-14 grid gap-6 lg:grid-cols-3">
             {cloudPlatforms.map((p, i) => (
@@ -68,9 +65,9 @@ export default function CloudSolutionsPage() {
         <div aria-hidden className="grid-bg absolute inset-0 opacity-25" />
         <div aria-hidden className="absolute -right-40 -bottom-40 size-[520px] rounded-full bg-royal/40 blur-3xl" />
         <div className="container-qp relative">
-          <p className="eyebrow border-white/15 bg-white/5 text-cyan">Cloud Lifecycle</p>
+          <p className="eyebrow text-cyan">Cloud lifecycle</p>
           <h2 id="lifecycle-title" className="mt-4 max-w-2xl text-[30px] leading-tight font-extrabold text-white sm:text-[40px]">
-            Managed across the full lifecycle
+            The same six-stage standard on every platform
           </h2>
           <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
             {lifecycle.map(({ icon: Icon, title, text }) => (
@@ -84,25 +81,12 @@ export default function CloudSolutionsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="scope-title" className="py-16 sm:py-24">
-        <div className="container-qp grid gap-12 lg:grid-cols-2 lg:items-center">
-          <SectionHeading
-            align="left"
-            eyebrow="Service Scope"
-            title={<span id="scope-title">Everything covered by our cloud management service</span>}
-            lead="Choose the areas you need now and add more as your environment grows."
-          />
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {cloud.capabilities.map((c) => (
-              <li key={c} className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3.5 text-[15px] font-medium text-navy">
-                <Check aria-hidden className="size-4 shrink-0 text-electric" />
-                {c}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      <CtaSection />
+      <CtaSection
+        title="Want a second opinion on your cloud setup?"
+        lead="Share what you run today and what worries you about it. We will point out the quick wins and the risks worth fixing first."
+        primary={{ label: "Request a Cloud Consultation", href: consultationHref }}
+        secondary={null}
+      />
     </>
   );
 }

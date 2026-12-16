@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" width="240" height="190">
+<title>QuantumPath</title>
+<g transform="translate(120 95)" fill="none" stroke="#0A7CFF" stroke-width="22"><ellipse rx="120" ry="45.2" transform="rotate(35.3)"/><ellipse rx="120" ry="45.2" transform="rotate(-35.3)"/></g>
+<circle cx="120" cy="95" r="25.5" fill="#001A3D"/><circle cx="217.9" cy="164.3" r="18.5" fill="#FFFFFF"/><circle cx="217.9" cy="164.3" r="13" fill="#001A3D"/>
+</svg>

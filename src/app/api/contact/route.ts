@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/contact-schema";
+import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -77,9 +78,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Spam check failed. Please complete the verification and try again." }, { status: 400 });
   }
 
-  const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
-    console.error("[contact] Email delivery is not configured (RESEND_API_KEY / CONTACT_TO_EMAIL / CONTACT_FROM_EMAIL).");
+  const RESEND_API_KEY = process.env.RESEND_API_KEY;
+  // Enquiries go to the official inbox unless overridden in the hosting environment.
+  const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || site.contact.email;
+  const CONTACT_FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || "QuantumPath Website <website@quantumpath.digital>";
+  if (!RESEND_API_KEY) {
+    console.error("[contact] Email delivery is not configured: set RESEND_API_KEY.");
     return NextResponse.json(
       {
         ok: false,
@@ -101,11 +105,11 @@ export async function POST(req: Request) {
     ["Request type", isConsultation ? "Consultation" : "General enquiry"],
   ];
   const html = `
-    <h2 style="font-family:Arial,sans-serif;color:#071B4B">New website enquiry</h2>
+    <h2 style="font-family:Arial,sans-serif;color:#001A3D">New website enquiry</h2>
     <table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">
-      ${rows.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#4A5873">${k}</td><td style="padding:4px 0"><strong>${escapeHtml(v)}</strong></td></tr>`).join("")}
+      ${rows.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#3F536D">${k}</td><td style="padding:4px 0"><strong>${escapeHtml(v)}</strong></td></tr>`).join("")}
     </table>
-    <p style="font-family:Arial,sans-serif;font-size:14px;color:#4A5873;margin-top:16px">Message</p>
+    <p style="font-family:Arial,sans-serif;font-size:14px;color:#3F536D;margin-top:16px">Message</p>
     <p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap">${escapeHtml(d.message)}</p>`;
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nMessage:\n${d.message}`;
 

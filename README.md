@@ -29,32 +29,33 @@ npm run dev                  # http://localhost:3000
 
 Production build: `npm run build && npm start`
 
-## Before launch: things to fill in
+## Contact details
 
-1. **Logo.** The QuantumPath logo is in `public/brand/` (full colour, white for dark backgrounds, compact and icon-only) and is wired up in `src/lib/site.ts`. The favicon and Apple touch icon are `src/app/icon.svg` and `src/app/apple-icon.png`.
-2. **Contact details.** In `src/lib/site.ts`, replace the `[INSERT …]` placeholders for email, phone and location. While a value is still a placeholder it shows as "To be confirmed" and is never linked.
-3. **LinkedIn.** Set `social.linkedin` in `src/lib/site.ts` to show the LinkedIn link.
-4. **Contact form delivery.** Set the environment variables below.
+Email `info@quantumpath.digital` and US phone `+1 407-214-6700` are set in `src/lib/site.ts`, together with the LinkedIn page. No street address is shown on purpose.
 
 ## Contact form
 
-`POST /api/contact` validates input with Zod (shared by browser and server), then sends an email through [Resend](https://resend.com).
+`POST /api/contact` validates input with Zod (shared by browser and server), then emails the enquiry to **info@quantumpath.digital** through [Resend](https://resend.com). The visitor's address is set as reply-to, so you can answer straight from your inbox.
 
-| Variable | Purpose |
-|---|---|
-| `RESEND_API_KEY` | Resend API key (server-only) |
-| `CONTACT_TO_EMAIL` | Where enquiries go (comma-separate several) |
-| `CONTACT_FROM_EMAIL` | Sender on a Resend-verified domain, e.g. `QuantumPath Website <website@quantumpath.digital>` |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Optional Cloudflare Turnstile spam check |
-| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (default `https://quantumpath.digital`) |
+| Variable | Required | Purpose |
+|---|---|---|
+| `RESEND_API_KEY` | **Yes** | Resend API key (server-only) |
+| `CONTACT_TO_EMAIL` | No | Defaults to `info@quantumpath.digital`; comma-separate to add more |
+| `CONTACT_FROM_EMAIL` | No | Defaults to `QuantumPath Website <website@quantumpath.digital>` |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | No | Cloudflare Turnstile spam check |
+| `NEXT_PUBLIC_SITE_URL` | No | Canonical site URL (default `https://quantumpath.digital`) |
 
-If the Resend variables are missing, the form **does not pretend to succeed**: it returns a 503 and tells the visitor the message was not sent.
+If `RESEND_API_KEY` is missing, the form **does not pretend to succeed**: it returns a 503 and tells the visitor to email or call instead.
 
 Spam protection: hidden honeypot field, minimum fill time, same-origin check, per-IP rate limit (5 per 10 minutes) and optional Turnstile. The rate limit is held in memory per server instance; for heavy traffic on serverless hosting, swap it for a shared store such as Upstash Redis.
 
-## Deploy
+## Deploy on Vercel
 
-The easiest route is [Vercel](https://vercel.com): import this GitHub repo, add the environment variables, deploy, then point `quantumpath.digital` at it. Any Node host that runs `npm run build && npm start` works too.
+1. **Resend (email):** create a free account at resend.com, add the domain `quantumpath.digital`, and add the DNS records Resend shows (SPF/DKIM) at your domain registrar. Wait until the domain shows *Verified*, then create an API key.
+2. **Vercel:** push this folder to a GitHub repository and import it at vercel.com/new (framework: Next.js, no build settings to change). Alternatively run `npx vercel` in this folder.
+3. In the Vercel project go to **Settings → Environment Variables** and add `RESEND_API_KEY` (Production and Preview). Redeploy.
+4. **Domain:** in Vercel **Settings → Domains** add `quantumpath.digital` and `www.quantumpath.digital`, then update the DNS records your registrar needs as Vercel instructs.
+5. **Test:** submit the contact form on the live site and check that the email arrives at info@quantumpath.digital (check spam the first time).
 
 ## Editing content
 

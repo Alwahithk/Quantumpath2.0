@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { PageHero, Button, IconTile } from "@/components/ui";
-import { CtaSection, ProcessSection } from "@/components/sections";
+import { CtaSection } from "@/components/sections";
 import { serviceGroups, serviceEnquiryHref } from "@/lib/services";
 import { consultationHref } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -16,8 +16,8 @@ export const metadata = pageMetadata({
 export default function ServicesPage() {
   return (
     <>
-      <PageHero crumbs={[{ label: "Services" }]} eyebrow="Services"
-        title="Software, AI & Technology Solutions Designed Around Your Business" lead={description}>
+      <PageHero crumbs={[{ label: "Services" }]}
+        title="Software, AI and technology services designed around your business" lead={description}>
         <Button href={consultationHref} size="lg" arrow>Discuss Your Project</Button>
       </PageHero>
 
@@ -47,8 +47,11 @@ export default function ServicesPage() {
           </section>
         ))}
       </div>
-      <div className="border-t border-line bg-mist/50"><ProcessSection /></div>
-      <div className="pt-16"><CtaSection /></div>
+      <CtaSection
+        title="Not sure which service you need?"
+        lead="Describe the problem rather than the solution. We will tell you which combination of services fits, and which you can skip."
+        secondary={{ label: "Why QuantumPath", href: "/why-quantumpath" }}
+      />
     </>
   );
 }

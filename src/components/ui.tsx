@@ -10,7 +10,7 @@ type ButtonProps = ComponentProps<typeof Link> & {
 
 const variants = {
   primary:
-    "bg-royal text-white shadow-[0_8px_20px_-8px_rgb(23_72_216/0.6)] hover:bg-royal-700 hover:shadow-[0_10px_24px_-8px_rgb(23_72_216/0.7)]",
+    "bg-royal text-white shadow-[0_8px_20px_-8px_rgb(0_98_214/0.6)] hover:bg-royal-700 hover:shadow-[0_10px_24px_-8px_rgb(0_98_214/0.7)]",
   secondary: "border border-line bg-white text-navy hover:border-royal/40 hover:text-royal",
   ghost: "text-royal hover:bg-royal/[0.06]",
   light: "bg-white text-navy hover:bg-mist",
@@ -69,9 +69,10 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-[#eef3ff] via-white to-white">
-      <div aria-hidden className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-      <div className="container-qp relative pt-14 pb-16 sm:pt-20 sm:pb-20">
+    <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-[#eef5ff] to-white">
+      <div aria-hidden className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_65%)]" />
+      <OrbitOutline className="pointer-events-none absolute top-1/2 -right-40 hidden w-[620px] -translate-y-1/2 lg:block" />
+      <div className="container-qp relative pt-12 pb-16 sm:pt-16 sm:pb-20">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1 text-[13px] text-slate-text">
             {[{ label: "Home", href: "/" }, ...crumbs].map((c, i, arr) => (
@@ -90,7 +91,7 @@ export function PageHero({
             ))}
           </ol>
         </nav>
-        <div className="mt-8 animate-fade-up">
+        <div className="mt-8 max-w-3xl animate-fade-up">
           <SectionHeading as="h1" align="left" eyebrow={eyebrow} title={title} lead={lead} />
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
@@ -99,16 +100,27 @@ export function PageHero({
   );
 }
 
+/** Thin outline of the logo's two orbits, used as a quiet background motif. */
+export function OrbitOutline({ className = "", tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+  const stroke = tone === "dark" ? "rgb(255 255 255 / 0.10)" : "rgb(10 124 255 / 0.14)";
+  return (
+    <svg aria-hidden viewBox="0 0 240 190" className={className} fill="none">
+      <g transform="translate(120 95)" stroke={stroke} strokeWidth="1.2">
+        <ellipse rx="112" ry="42" transform="rotate(35.3)" />
+        <ellipse rx="112" ry="42" transform="rotate(-35.3)" />
+      </g>
+    </svg>
+  );
+}
+
 export function IconTile({ children, tone = "royal" }: { children: ReactNode; tone?: "royal" | "cyan" | "navy" }) {
   const tones = {
-    royal: "from-royal to-electric text-white",
-    cyan: "from-electric to-cyan text-white",
-    navy: "from-navy to-navy-800 text-white",
+    royal: "bg-electric/[0.09] text-royal ring-electric/15",
+    cyan: "bg-cyan/15 text-royal ring-cyan/25",
+    navy: "bg-navy text-white ring-navy",
   };
   return (
-    <span
-      className={`inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br shadow-[0_8px_18px_-10px_rgb(23_72_216/0.8)] ${tones[tone]}`}
-    >
+    <span className={`inline-flex size-12 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset ${tones[tone]}`}>
       {children}
     </span>
   );

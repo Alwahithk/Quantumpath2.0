@@ -1,35 +1,32 @@
-import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { LogoMark, brandColors } from "./logo-mark";
 
 /**
- * Shows the original QuantumPath logo once its file path is set in
- * src/lib/site.ts (site.logo.src). Until then, a plain text wordmark is used.
+ * Horizontal QuantumPath logo: orbit mark plus the "QuantumPath / Digital
+ * Solutions" wordmark, set in live text so it stays sharp at every size.
  */
 export function Logo({ onDark = false, onNavigate }: { onDark?: boolean; onNavigate?: () => void }) {
-  const src = onDark && site.logo.srcOnDark ? site.logo.srcOnDark : site.logo.src;
   return (
-    <Link href="/" onClick={onNavigate} aria-label={`${site.name} home`} className="inline-flex items-center rounded-md">
-      {src ? (
-        <Image
-          src={src}
-          alt={site.name}
-          width={site.logo.width}
-          height={site.logo.height}
-          priority={!onDark}
-          unoptimized
-          className={onDark ? "h-12 w-auto" : "h-8 w-auto sm:h-9 lg:h-10"}
-        />
-      ) : (
-        <span className="flex flex-col leading-none">
-          <span className={`font-display text-[21px] font-extrabold tracking-[-0.03em] ${onDark ? "text-white" : "text-navy"}`}>
-            Quantum<span className={onDark ? "text-cyan" : "text-royal"}>Path</span>
-          </span>
-          <span className={`mt-1 text-[9.5px] font-semibold tracking-[0.28em] uppercase ${onDark ? "text-white/60" : "text-slate-text"}`}>
-            Digital Solutions
-          </span>
+    <Link
+      href="/"
+      onClick={onNavigate}
+      aria-label={`${site.name} home`}
+      className="group inline-flex items-center gap-2.5 rounded-md"
+    >
+      <LogoMark
+        className="h-8 w-auto shrink-0 transition-transform duration-500 group-hover:rotate-[8deg] sm:h-9"
+        gap={onDark ? brandColors.navy : "#ffffff"}
+        nucleus={onDark ? "#ffffff" : brandColors.navy}
+      />
+      <span className="flex flex-col leading-none">
+        <span className={`font-display text-[19px] font-extrabold tracking-[-0.035em] sm:text-[21px] ${onDark ? "text-white" : "text-navy"}`}>
+          Quantum<span className="text-electric">Path</span>
         </span>
-      )}
+        <span className={`mt-[5px] text-[8.5px] font-semibold tracking-[0.32em] uppercase sm:text-[9px] ${onDark ? "text-white/60" : "text-slate-text"}`}>
+          Digital Solutions
+        </span>
+      </span>
     </Link>
   );
 }

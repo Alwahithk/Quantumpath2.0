@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Globe, Mail, Phone, MapPin, Clock3, MessagesSquare } from "lucide-react";
+import { Globe, Mail, Phone, Clock3, MessagesSquare } from "lucide-react";
 import { PageHero, LinkedInIcon } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
 import { site, isPlaceholder } from "@/lib/site";
@@ -51,8 +51,7 @@ export default function ContactPage() {
     <>
       <PageHero
         crumbs={[{ label: "Contact Us" }]}
-        eyebrow="Contact Us"
-        title="Let's Discuss Your Next Digital Solution"
+        title="Let's discuss your next digital solution"
         lead="Tell us about your business requirements, software ideas, AI initiatives or technology challenges. Our team will help you explore the right solution for your needs."
       />
 
@@ -75,8 +74,7 @@ export default function ContactPage() {
               <ul className="mt-7 space-y-6">
                 <Detail icon={Globe} label="Website" value="quantumpath.digital" href={contact.website} />
                 <Detail icon={Mail} label="Email" value={contact.email} href={`mailto:${contact.email}`} />
-                <Detail icon={Phone} label="Phone" value={contact.phone} href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} />
-                <Detail icon={MapPin} label="Location" value={contact.location} />
+                <Detail icon={Phone} label={`Phone (${contact.phoneLabel})`} value={contact.phone} href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} />
               </ul>
               <div className="mt-8 border-t border-white/10 pt-7">
                 <ul className="space-y-4 text-[14.5px] text-white/75">

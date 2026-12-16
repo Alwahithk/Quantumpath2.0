@@ -267,7 +267,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-royal px-7 text-[15px] font-semibold text-white shadow-[0_8px_20px_-8px_rgb(23_72_216/0.6)] transition hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-royal px-7 text-[15px] font-semibold text-white shadow-[0_8px_20px_-8px_rgb(0_98_214/0.6)] transition hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-70"
         >
           {submitting ? (
             <>

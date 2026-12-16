@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, ArrowRight } from "lucide-react";
+import { Check } from "lucide-react";
 import { PageHero, Button, IconTile } from "@/components/ui";
-import { CtaSection, ServiceCard, CloudPlatformCard } from "@/components/sections";
+import { CtaSection, ServiceCard, PlatformMark } from "@/components/sections";
 import { services, getService, cloudPlatforms, relatedServices, serviceEnquiryHref, serviceCategories } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -29,12 +28,13 @@ export default async function ServiceDetailPage({ params }: Params) {
   const Icon = service.icon;
   const others = relatedServices(service);
   const enquireHref = serviceEnquiryHref(service.enquiryOption);
+  const category = serviceCategories.find((c) => c.id === service.category);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.title,
-    serviceType: serviceCategories.find((category) => category.id === service.category)?.title,
+    serviceType: category?.title,
     description: service.seoDescription,
     provider: { "@type": "Organization", name: site.name, url: site.url },
     url: `${site.url}/services/${service.slug}`,
@@ -45,7 +45,7 @@ export default async function ServiceDetailPage({ params }: Params) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
         crumbs={[{ label: "Services", href: "/services" }, { label: service.shortTitle }]}
-        eyebrow={service.headline ? service.title : "Service"}
+        eyebrow={category?.title}
         title={service.headline ?? service.title}
         lead={service.intro}
       >
@@ -90,12 +90,6 @@ export default async function ServiceDetailPage({ params }: Params) {
                 </li>
               ))}
             </ul>
-            <Link
-              href={enquireHref}
-              className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold text-royal hover:gap-2.5 transition-all"
-            >
-              {service.cta ?? "Discuss your requirements"} <ArrowRight aria-hidden className="size-4" />
-            </Link>
           </div>
         </div>
       </section>
@@ -116,21 +110,17 @@ export default async function ServiceDetailPage({ params }: Params) {
       )}
 
       {service.slug === "cloud-infrastructure-management" && (
-        <section aria-labelledby="platforms-title" className="border-t border-line bg-mist py-16 sm:py-24">
-          <div className="container-qp">
-            <h2 id="platforms-title" className="text-[28px] font-extrabold sm:text-[34px]">
-              Platforms we manage
-            </h2>
-            <p className="mt-3 max-w-2xl text-[16px] text-slate-text">
-              Independent management services for the three major cloud providers.
-            </p>
-            <ul className="mt-10 grid gap-5 lg:grid-cols-3">
-              {cloudPlatforms.map((p) => (
-                <li key={p.id}>
-                  <CloudPlatformCard platform={p} compact />
-                </li>
-              ))}
-            </ul>
+        <section aria-label="Cloud platforms" className="border-t border-line py-12">
+          <div className="container-qp flex flex-col items-start justify-between gap-6 rounded-2xl border border-line bg-mist p-7 sm:flex-row sm:items-center sm:p-9">
+            <div className="flex items-center gap-4">
+              <div className="flex -space-x-2">
+                {cloudPlatforms.map((p) => <PlatformMark key={p.id} platform={p} />)}
+              </div>
+              <p className="max-w-md text-[16px] font-semibold text-navy">
+                See what we manage on AWS, Google Cloud and Microsoft Azure, platform by platform.
+              </p>
+            </div>
+            <Button href="/cloud-solutions" arrow>Cloud Solutions</Button>
           </div>
         </section>
       )}
@@ -154,7 +144,12 @@ export default async function ServiceDetailPage({ params }: Params) {
           </ul>
         </div>
       </section>
-      <CtaSection />
+      <CtaSection
+        title={`Ready to talk about ${service.shortTitle}?`}
+        lead="Tell us where things stand today and what you would like to change. We will reply with next steps, not a sales script."
+        primary={{ label: service.cta ?? "Request a Consultation", href: enquireHref }}
+        secondary={null}
+      />
     </>
   );
 }

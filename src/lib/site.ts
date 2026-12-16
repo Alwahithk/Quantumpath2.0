@@ -15,28 +15,22 @@ export const site = {
   description:
     "QuantumPath Digital Solutions delivers custom web applications, mobile applications, Generative AI software, cloud infrastructure, automation and cybersecurity solutions for businesses.",
 
-  /**
-   * Logo: put the original QuantumPath logo file in /public/brand/ and set
-   * `src` (e.g. "/brand/quantumpath-logo.svg") with its real width/height.
-   * While `src` is empty, a plain text wordmark is shown instead.
-   */
+  /** Full logo artwork (used for structured data and sharing). */
   logo: {
-    src: "/brand/quantumpath-logo.svg",
-    srcOnDark: "/brand/quantumpath-logo-white.svg", // white version for the navy footer
-    width: 637,
-    height: 132,
+    src: "/brand/quantumpath-logo.png",
+    width: 600,
+    height: 520,
   },
 
   contact: {
     website: "https://quantumpath.digital",
-    email: "[INSERT OFFICIAL QUANTUMPATH CONTACT EMAIL]",
-    phone: "[INSERT OFFICIAL BUSINESS PHONE]",
-    location: "[INSERT VERIFIED BUSINESS LOCATION]",
+    email: "info@quantumpath.digital",
+    phone: "+1 407-214-6700",
+    phoneLabel: "US",
   },
 
   social: {
-    // Add the official QuantumPath LinkedIn company page URL when available.
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/company/quantumpathdigital/",
   },
 } as const;
 

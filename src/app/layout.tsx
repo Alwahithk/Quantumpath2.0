@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#071B4B",
+  themeColor: "#001A3D",
   width: "device-width",
   initialScale: 1,
 };
@@ -59,6 +59,16 @@ const orgJsonLd = {
   slogan: site.tagline,
   logo: `${site.url}${site.logo.src}`,
   description: site.description,
+  email: site.contact.email,
+  telephone: site.contact.phone,
+  sameAs: site.social.linkedin ? [site.social.linkedin] : [],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: site.contact.email,
+    telephone: site.contact.phone,
+    areaServed: "US",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

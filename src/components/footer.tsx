@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Globe, Mail, Phone, MapPin } from "lucide-react";
+import { Globe, Mail, Phone } from "lucide-react";
 import { Logo } from "./logo";
 import { LinkedInIcon } from "./ui";
 import { serviceGroups } from "@/lib/services";
@@ -19,13 +19,12 @@ export function Footer() {
   const { contact, social } = site;
   return (
     <footer className="relative overflow-hidden bg-navy text-white/75">
-      <div aria-hidden className="absolute -top-40 right-[-10%] size-[520px] rounded-full bg-royal/25 blur-3xl" />
+      <div aria-hidden className="absolute -top-40 right-[-10%] size-[520px] rounded-full bg-electric/20 blur-3xl" />
       <div className="container-qp relative grid gap-12 pt-16 pb-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <Logo onDark />
           <p className="mt-5 max-w-sm text-[14.5px] leading-relaxed">
-            QuantumPath Digital Solutions delivers custom software, AI-powered applications, cloud infrastructure and
-            cybersecurity solutions that help businesses innovate, operate securely and grow with confidence.
+            Software, AI and cloud engineering for businesses that want technology to be an advantage, not a worry.
           </p>
           <p className="mt-4 font-display text-sm font-semibold text-cyan">{site.statement}</p>
         </div>
@@ -68,13 +67,9 @@ export function Footer() {
                 <Pending />
               ) : (
                 <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} className="transition hover:text-white">
-                  {contact.phone}
+                  {contact.phone} <span className="text-white/50">({contact.phoneLabel})</span>
                 </a>
               )}
-            </li>
-            <li className="flex gap-3">
-              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-cyan" />
-              {isPlaceholder(contact.location) ? <Pending /> : <span>{contact.location}</span>}
             </li>
           </ul>
           <div className="mt-6">
@@ -83,10 +78,9 @@ export function Footer() {
                 href={social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="QuantumPath on LinkedIn"
-                className="inline-flex size-10 items-center justify-center rounded-xl border border-white/15 transition hover:border-white/40 hover:text-white"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/15 px-3.5 text-[14px] font-semibold transition hover:border-white/40 hover:text-white"
               >
-                <LinkedInIcon />
+                <LinkedInIcon /> Follow us on LinkedIn<span className="sr-only"> (opens in a new tab)</span>
               </a>
             ) : (
               <span className="inline-flex items-center gap-2 text-[13px] text-white/50">

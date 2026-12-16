@@ -1,6 +1,6 @@
 import { X, Check } from "lucide-react";
 import { PageHero, Button, SectionHeading } from "@/components/ui";
-import { WhyGrid, ProcessSection, CtaSection } from "@/components/sections";
+import { WhyGrid, CtaSection } from "@/components/sections";
 import { consultationHref } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,8 +23,7 @@ export default function WhyPage() {
     <>
       <PageHero
         crumbs={[{ label: "Why QuantumPath" }]}
-        eyebrow="Why QuantumPath"
-        title="Your Technology. Our Expertise. Your Business Growth."
+        title="Your technology. Our expertise. Your business growth."
         lead="Bring software engineering, AI development, cloud infrastructure and ongoing IT support together under one delivery plan."
       >
         <Button href={consultationHref} size="lg" arrow>
@@ -34,8 +33,10 @@ export default function WhyPage() {
 
       <section aria-labelledby="differentiators" className="py-16 sm:py-24">
         <div className="container-qp">
-          <h2 id="differentiators" className="mb-8 text-3xl font-extrabold">What we bring to your project</h2>
-          <WhyGrid />
+          <SectionHeading align="left" eyebrow="What we bring" title={<span id="differentiators">Six commitments on every engagement</span>} />
+          <div className="mt-10">
+            <WhyGrid />
+          </div>
         </div>
       </section>
 
@@ -64,8 +65,11 @@ export default function WhyPage() {
         </div>
       </section>
 
-      <ProcessSection />
-      <CtaSection />
+      <CtaSection
+        title="See how this would work for you."
+        lead="Bring a current project or a problem you are stuck on, and we will walk you through how we would approach it."
+        secondary={null}
+      />
     </>
   );
 }
