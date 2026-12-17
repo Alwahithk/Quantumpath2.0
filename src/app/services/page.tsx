@@ -9,7 +9,8 @@ const description = "We deliver comprehensive software development, artificial i
 
 export const metadata = pageMetadata({
   title: "Software, AI & Technology Services",
-  description,
+  description:
+    "Custom software, Generative AI, cloud infrastructure and cybersecurity services that help businesses innovate, run efficiently and grow with confidence.",
   path: "/services",
 });
 

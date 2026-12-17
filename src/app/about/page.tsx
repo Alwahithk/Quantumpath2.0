@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About Us",
+  title: "About Us: Software, AI & Cloud Specialists",
   description:
     "Learn how QuantumPath Digital Solutions develops custom software and Generative AI applications and manages cloud infrastructure, cybersecurity and IT.",
   path: "/about",

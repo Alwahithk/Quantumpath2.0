@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { LoaderCircle, CircleCheck, Info, Send } from "lucide-react";
 import { contactSchema, type ContactInput } from "@/lib/contact-schema";
 import { enquiryOptions } from "@/lib/services";
+import { enquiryReasons, getEnquiryReason, type EnquiryReasonId } from "@/lib/enquiry";
 
 type Errors = Partial<Record<keyof ContactInput, string>>;
 type Status =
@@ -36,15 +37,20 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [service, setService] = useState<string>("");
+  const [reason, setReason] = useState<EnquiryReasonId | "">("");
   const [msgLength, setMsgLength] = useState(0);
 
   useEffect(() => {
     const requested = params.get("service");
-    setService(requested && (enquiryOptions as readonly string[]).includes(requested) ? requested : "");
+    const validService = requested && (enquiryOptions as readonly string[]).includes(requested) ? requested : "";
+    setService(validService);
+    // Preselect the reason from ?reason=, the older ?topic=consultation, or a service deep link.
+    const requestedReason = getEnquiryReason(params.get("reason") ?? params.get("topic") ?? "")?.id;
+    setReason(requestedReason ?? (validService ? "project" : ""));
     startedAt.current = Date.now();
   }, [params]);
 
-  const topic = params.get("topic");
+  const needsService = getEnquiryReason(reason)?.needsService ?? false;
   const sent = status.state === "success";
 
   useEffect(() => {
@@ -88,7 +94,6 @@ export function ContactForm() {
           website: raw.website ?? "", // honeypot
           elapsedMs: Date.now() - startedAt.current,
           turnstileToken: raw["cf-turnstile-response"] ?? "",
-          topic: topic ?? "",
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fieldErrors?: Errors };
@@ -96,6 +101,7 @@ export function ContactForm() {
         setStatus({ state: "success" });
         formRef.current?.reset();
         setService("");
+        setReason("");
         setMsgLength(0);
         return;
       }
@@ -152,12 +158,40 @@ export function ContactForm() {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate aria-busy={submitting} className="grid gap-5 sm:grid-cols-2">
-      {topic === "consultation" && (
-        <p className="rounded-xl bg-royal/[0.06] px-4 py-3 text-[14.5px] text-navy sm:col-span-2">
-          <strong>Requesting a consultation?</strong> Share a few details below and we&apos;ll get back to you to arrange a
-          time.
-        </p>
-      )}
+      <fieldset className="sm:col-span-2" aria-describedby={errors.reason ? "reason-error" : undefined}>
+        <legend className="mb-2.5 block text-[14px] font-semibold text-navy">
+          What brings you here? <span className="text-red-600" aria-hidden>*</span>
+        </legend>
+        <div className="flex flex-wrap gap-2">
+          {enquiryReasons.map((r) => (
+            <label
+              key={r.id}
+              className={`cursor-pointer rounded-full border px-4 py-2.5 text-[14px] font-semibold transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-electric/20 ${
+                reason === r.id
+                  ? "border-royal bg-royal text-white"
+                  : "border-line bg-white text-navy hover:border-royal/40 hover:text-royal"
+              }`}
+            >
+              <input
+                type="radio"
+                name="reason"
+                value={r.id}
+                checked={reason === r.id}
+                onChange={() => setReason(r.id)}
+                className="sr-only"
+                required
+              />
+              {r.label}
+            </label>
+          ))}
+        </div>
+        {fieldError("reason")}
+        {reason === "consultation" && (
+          <p className="mt-3 rounded-xl bg-royal/[0.06] px-4 py-3 text-[14.5px] text-navy">
+            Share a few details below and we&apos;ll get back to you to arrange a time.
+          </p>
+        )}
+      </fieldset>
 
       <div>
         <label htmlFor="fullName" className="mb-1.5 block text-[14px] font-semibold text-navy">
@@ -191,6 +225,7 @@ export function ContactForm() {
         {fieldError("phone")}
       </div>
 
+      {needsService && (
       <div className="sm:col-span-2">
         <label htmlFor="service" className="mb-1.5 block text-[14px] font-semibold text-navy">
           Service Interested In <span className="text-red-600" aria-hidden>*</span>
@@ -215,6 +250,7 @@ export function ContactForm() {
         </select>
         {fieldError("service")}
       </div>
+      )}
 
       <div className="sm:col-span-2">
         <label htmlFor="message" className="mb-1.5 block text-[14px] font-semibold text-navy">

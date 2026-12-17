@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
+import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 
 type ButtonProps = ComponentProps<typeof Link> & {
   variant?: "primary" | "secondary" | "ghost" | "light" | "outline-light";
@@ -70,6 +71,7 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-[#eef5ff] to-white">
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <div aria-hidden className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_65%)]" />
       <OrbitOutline className="pointer-events-none absolute top-1/2 -right-40 hidden w-[620px] -translate-y-1/2 lg:block" />
       <div className="container-qp relative pt-12 pb-16 sm:pt-16 sm:pb-20">

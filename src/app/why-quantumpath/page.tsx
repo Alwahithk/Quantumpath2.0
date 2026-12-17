@@ -5,7 +5,7 @@ import { consultationHref } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Why QuantumPath",
+  title: "Why Choose QuantumPath for Software & AI",
   description:
     "Explore QuantumPath’s approach to end-to-end software engineering, AI, scalable architecture, security, cloud operations and ongoing support.",
   path: "/why-quantumpath",

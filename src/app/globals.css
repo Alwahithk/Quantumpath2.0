@@ -22,6 +22,12 @@
   --animate-float: float 7s ease-in-out infinite;
   --animate-dash: dash 3s linear infinite;
   --animate-menu-in: menu-in 0.18s ease-out both;
+  --animate-slide-progress: slide-progress 6.5s linear both;
+
+  @keyframes slide-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
 
   @keyframes menu-in {
     from { transform: translateY(-4px); }

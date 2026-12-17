@@ -5,6 +5,7 @@ import { CtaSection, ServiceCard, PlatformMark } from "@/components/sections";
 import { services, getService, cloudPlatforms, relatedServices, serviceEnquiryHref, serviceCategories } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -42,7 +43,7 @@ export default async function ServiceDetailPage({ params }: Params) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <PageHero
         crumbs={[{ label: "Services", href: "/services" }, { label: service.shortTitle }]}
         eyebrow={category?.title}

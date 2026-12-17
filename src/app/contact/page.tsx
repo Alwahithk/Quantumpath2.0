@@ -2,11 +2,13 @@ import { Suspense } from "react";
 import { Globe, Mail, Phone, Clock3, MessagesSquare } from "lucide-react";
 import { PageHero, LinkedInIcon } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
+import { FaqSection } from "@/components/faq";
+import { faqs } from "@/lib/faqs";
 import { site, isPlaceholder } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact Us",
+  title: "Contact Us: Start Your Software or AI Project",
   description:
     "Discuss your software development, Generative AI, cloud infrastructure, cybersecurity or IT requirements with QuantumPath Digital Solutions.",
   path: "/contact",
@@ -102,6 +104,8 @@ export default function ContactPage() {
           </aside>
         </div>
       </section>
+
+      <FaqSection faqs={faqs} />
     </>
   );
 }
