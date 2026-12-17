@@ -20,6 +20,12 @@ export type MailConfig = {
   adminTo: string[];
 };
 
+const splitAddresses = (v: string | undefined) =>
+  (v ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
 /** Reads SMTP settings from the environment. Returns null (and the names of missing variables) when incomplete. */
 export function getMailConfig(): { config: MailConfig | null; missing: string[] } {
   const host = process.env.SMTP_HOST?.trim() ?? "";
@@ -36,10 +42,8 @@ export function getMailConfig(): { config: MailConfig | null; missing: string[] 
   // Port 465 = implicit TLS; 587 = STARTTLS. SMTP_SECURE overrides if set.
   const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465;
   const fromName = (process.env.MAIL_FROM_NAME || site.name).replace(/["\r\n<>]/g, "");
-  const adminTo = (process.env.CONTACT_TO_EMAIL || site.contact.email)
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const fromEnv = splitAddresses(process.env.CONTACT_TO_EMAIL);
+  const adminTo = fromEnv.length ? fromEnv : [...site.contact.formRecipients];
 
   return {
     config: { host, port, secure, user, pass, from: `"${fromName}" <${user}>`, adminTo },
@@ -47,20 +51,20 @@ export function getMailConfig(): { config: MailConfig | null; missing: string[] 
   };
 }
 
-const splitAddresses = (v: string | undefined) =>
-  (v ?? "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-
 /**
- * Inbox(es) for one kind of enquiry: the reason's own variable (e.g. CONTACT_TO_SUPPORT),
- * falling back to CONTACT_TO_EMAIL / the main site address.
+ * Who receives an enquiry: always the main recipients (site.contact.formRecipients, or
+ * CONTACT_TO_EMAIL if set), plus the reason's own inbox(es) if configured (e.g. CONTACT_TO_SUPPORT).
  */
 export function recipientsFor(reasonId: string, config: MailConfig): string[] {
   const envName = getEnquiryReason(reasonId)?.routeEnv;
   const routed = envName ? splitAddresses(process.env[envName]) : [];
-  return routed.length ? routed : config.adminTo;
+  const seen = new Set<string>();
+  return [...config.adminTo, ...routed].filter((a) => {
+    const key = a.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 // Reused across warm invocations of the same serverless instance. Not pooled:

@@ -52,11 +52,11 @@ Code: `src/app/api/contact/route.ts`, `src/lib/mail/mailer.ts` (SMTP transport),
 | `SMTP_USER` | **Yes** | Zoho mailbox used to sign in, e.g. `info@quantumpath.digital`. Also the From address |
 | `SMTP_PASS` | **Yes** | Zoho password or Application-Specific Password (server-only, never commit it) |
 | `MAIL_FROM_NAME` | No | Sender name, default `QuantumPath Digital Solutions` |
-| `CONTACT_TO_EMAIL` | No | Defaults to `info@quantumpath.digital`; comma-separate to add more |
-| `CONTACT_TO_SALES` | No | Inbox for "Start a new project" and "Book a free consultation"; falls back to `CONTACT_TO_EMAIL` |
-| `CONTACT_TO_SUPPORT` | No | Inbox for "Support for an existing system"; falls back to `CONTACT_TO_EMAIL` |
-| `CONTACT_TO_PARTNERSHIPS` | No | Inbox for "Partnership"; falls back to `CONTACT_TO_EMAIL` |
-| `CONTACT_TO_CAREERS` | No | Inbox for "Careers"; falls back to `CONTACT_TO_EMAIL` |
+| `CONTACT_TO_EMAIL` | No | Who receives every enquiry. Defaults to `wahith@quantumpath.digital` and `ajaykishore@quantumpath.digital` (`src/lib/site.ts`); setting it replaces them |
+| `CONTACT_TO_SALES` | No | Inbox for "Start a new project" and "Book a free consultation"; extra copy on top of the main recipients |
+| `CONTACT_TO_SUPPORT` | No | Inbox for "Support for an existing system"; extra copy on top of the main recipients |
+| `CONTACT_TO_PARTNERSHIPS` | No | Inbox for "Partnership"; extra copy on top of the main recipients |
+| `CONTACT_TO_CAREERS` | No | Inbox for "Careers"; extra copy on top of the main recipients |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | No | Cloudflare Turnstile spam check |
 | `NEXT_PUBLIC_SITE_URL` | No | Canonical site URL (default `https://quantumpath.digital`) |
 

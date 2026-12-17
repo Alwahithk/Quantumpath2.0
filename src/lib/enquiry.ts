@@ -1,9 +1,8 @@
 /**
  * "What brings you here?" options on the contact form.
  *
- * Each reason is emailed to the inbox(es) in its `routeEnv` environment variable
- * (comma-separated). If that variable is empty, it falls back to CONTACT_TO_EMAIL,
- * then to the site's main address. Set these in .env.local / your host's settings.
+ * Every enquiry goes to site.contact.formRecipients (or CONTACT_TO_EMAIL if set).
+ * If a reason's `routeEnv` variable is also set, those inbox(es) get a copy too.
  */
 export const enquiryReasons = [
   { id: "project", label: "Start a new project", needsService: true, routeEnv: "CONTACT_TO_SALES" },

@@ -27,6 +27,8 @@ export const site = {
     email: "info@quantumpath.digital",
     phone: "+1 407-214-6700",
     phoneLabel: "US",
+    /** Every contact-form submission is emailed to all of these (CONTACT_TO_EMAIL overrides). */
+    formRecipients: ["wahith@quantumpath.digital", "ajaykishore@quantumpath.digital"],
   },
 
   social: {
