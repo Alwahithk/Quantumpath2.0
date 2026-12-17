@@ -1,8 +1,10 @@
 import { Flag, Telescope } from "lucide-react";
-import { PageHero, Button } from "@/components/ui";
+import { PageHero, Button, HeroImage } from "@/components/ui";
 import { CtaSection } from "@/components/sections";
 import { LogoMark } from "@/components/logo-mark";
 import { site } from "@/lib/site";
+import { Reveal } from "@/components/reveal";
+import { TeamSection } from "@/components/showcase";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -17,6 +19,7 @@ export default function AboutPage() {
     <>
       <PageHero
         crumbs={[{ label: "About Us" }]}
+        visual={<HeroImage src="/images/photos/team.jpg" alt="A team of engineers working together around laptops" priority />}
         title="Technology that moves your business forward"
         lead={site.tagline}
       />
@@ -50,7 +53,8 @@ export default function AboutPage() {
           <div className="relative">
             <LogoMark className="pointer-events-none absolute -top-10 right-0 w-40 lg:-right-6 opacity-[0.07]" />
             <div className="relative grid gap-5">
-              <article className="card p-7 sm:p-8">
+              <Reveal from="right">
+              <article className="card card-glow card-hover p-7 sm:p-8">
                 <Flag aria-hidden className="size-6 text-electric" strokeWidth={1.8} />
                 <h2 className="mt-4 text-[22px] font-extrabold">Our mission</h2>
                 <p className="mt-3 leading-relaxed text-slate-text">
@@ -58,7 +62,9 @@ export default function AboutPage() {
                   improve efficiency, accelerate growth and create lasting value.
                 </p>
               </article>
-              <article className="card p-7 sm:p-8">
+              </Reveal>
+              <Reveal from="right" delay={120}>
+              <article className="card card-glow card-hover p-7 sm:p-8">
                 <Telescope aria-hidden className="size-6 text-electric" strokeWidth={1.8} />
                 <h2 className="mt-4 text-[22px] font-extrabold">Our vision</h2>
                 <p className="mt-3 leading-relaxed text-slate-text">
@@ -66,13 +72,20 @@ export default function AboutPage() {
                   solutions.
                 </p>
               </article>
+              </Reveal>
+              <Reveal from="zoom" delay={220}>
               <p className="rounded-2xl bg-navy px-7 py-5 font-display text-lg font-extrabold text-white">
                 {site.statement}
               </p>
+              </Reveal>
             </div>
           </div>
         </div>
       </section>
+
+      <div className="border-t border-line bg-mist/50">
+        <TeamSection />
+      </div>
 
       <CtaSection
         title="Let's get to know your business."

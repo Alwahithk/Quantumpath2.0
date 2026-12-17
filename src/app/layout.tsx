@@ -100,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={websiteJsonLd} />
       </head>
       <body>
+        <div aria-hidden className="scroll-progress" />
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />

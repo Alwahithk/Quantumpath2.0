@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
@@ -62,29 +63,33 @@ export function PageHero({
   lead,
   crumbs,
   children,
+  visual,
 }: {
   eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
   crumbs: { label: string; href?: string }[];
   children?: ReactNode;
+  /** Optional illustration shown beside the text on large screens (below it on phones). */
+  visual?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-[#eef5ff] to-white">
+    <section className="relative overflow-hidden bg-navy text-white">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
-      <div aria-hidden className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_65%)]" />
-      <OrbitOutline className="pointer-events-none absolute top-1/2 -right-40 hidden w-[620px] -translate-y-1/2 lg:block" />
-      <div className="container-qp relative pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <NetworkBackdrop />
+      <div aria-hidden className="absolute -top-48 -right-32 size-[560px] rounded-full bg-royal/40 blur-3xl" />
+      <div aria-hidden className="absolute -bottom-56 -left-40 size-[460px] rounded-full bg-electric/20 blur-3xl" />
+      <div className="container-qp relative pt-10 pb-16 sm:pt-14 sm:pb-24">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-1 text-[13px] text-slate-text">
+          <ol className="flex flex-wrap items-center gap-1 text-[13px] text-white/60">
             {[{ label: "Home", href: "/" }, ...crumbs].map((c, i, arr) => (
               <li key={c.label} className="flex items-center gap-1">
                 {c.href && i < arr.length - 1 ? (
-                  <Link href={c.href} className="hover:text-royal">
+                  <Link href={c.href} className="hover:text-cyan">
                     {c.label}
                   </Link>
                 ) : (
-                  <span aria-current="page" className="font-medium text-navy">
+                  <span aria-current="page" className="font-medium text-white">
                     {c.label}
                   </span>
                 )}
@@ -93,12 +98,73 @@ export function PageHero({
             ))}
           </ol>
         </nav>
-        <div className="mt-8 max-w-3xl animate-fade-up">
-          <SectionHeading as="h1" align="left" eyebrow={eyebrow} title={title} lead={lead} />
-          {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+        <div className={`mt-8 ${visual ? "grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14" : ""}`}>
+          <div className="max-w-3xl animate-fade-up">
+            {eyebrow && <p className="eyebrow text-cyan">{eyebrow}</p>}
+            <h1 className="mt-4 text-[34px] leading-[1.07] font-extrabold tracking-[-0.03em] text-white sm:text-[48px] lg:text-[54px]">
+              {title}
+            </h1>
+            {lead && <p className="mt-5 max-w-2xl text-[17.5px] leading-relaxed text-white/75">{lead}</p>}
+            {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+          </div>
+          {visual && (
+            <div className="animate-fade-up [animation-delay:150ms]">
+              <div className="scroll-parallax-slow">{visual}</div>
+            </div>
+          )}
         </div>
       </div>
     </section>
+  );
+}
+
+/** Rounded illustration with a soft glow, for page heroes and feature rows. */
+export function HeroImage({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
+  return (
+    <div className="relative mx-auto w-full max-w-[540px]">
+      <div aria-hidden className="absolute -inset-4 rounded-[36px] bg-gradient-to-br from-electric/40 to-cyan/10 blur-2xl" />
+      <Image
+        src={src}
+        alt={alt}
+        width={600}
+        height={500}
+        priority={priority}
+        unoptimized={src.endsWith(".svg")}
+        sizes="(min-width: 1024px) 45vw, 100vw"
+        className="relative h-auto w-full rounded-[28px] ring-1 ring-white/10"
+      />
+    </div>
+  );
+}
+
+/** Faint, slowly animated network of lines and nodes behind dark heroes. */
+const netNodes: [number, number][] = [
+  [80, 90], [260, 40], [420, 150], [610, 70], [820, 130], [1010, 60], [1160, 170],
+  [140, 300], [360, 340], [560, 280], [760, 360], [960, 300], [1140, 380],
+];
+const netLinks: [number, number][] = [
+  [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [0, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [2, 9], [4, 10], [6, 12],
+];
+
+export function NetworkBackdrop() {
+  return (
+    <svg aria-hidden viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full opacity-60">
+      <g stroke="rgb(108 180 255 / 0.28)" strokeWidth="1.2">
+        {netLinks.map(([a, b]) => (
+          <line
+            key={`${a}-${b}`}
+            className="net-line"
+            x1={netNodes[a][0]}
+            y1={netNodes[a][1]}
+            x2={netNodes[b][0]}
+            y2={netNodes[b][1]}
+          />
+        ))}
+      </g>
+      {netNodes.map(([x, y], i) => (
+        <circle key={i} className="net-node" cx={x} cy={y} r="3.5" fill="#6cb4ff" style={{ animationDelay: `${(i % 5) * 0.6}s` }} />
+      ))}
+    </svg>
   );
 }
 

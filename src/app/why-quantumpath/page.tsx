@@ -1,8 +1,9 @@
 import { X, Check } from "lucide-react";
-import { PageHero, Button, SectionHeading } from "@/components/ui";
+import { PageHero, Button, SectionHeading, HeroImage } from "@/components/ui";
 import { WhyGrid, CtaSection } from "@/components/sections";
 import { consultationHref } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { Reveal } from "@/components/reveal";
 
 export const metadata = pageMetadata({
   title: "Why Choose QuantumPath for Software & AI",
@@ -23,6 +24,7 @@ export default function WhyPage() {
     <>
       <PageHero
         crumbs={[{ label: "Why QuantumPath" }]}
+        visual={<HeroImage src="/images/photos/meeting.jpg" alt="A client meeting around a table with laptops" priority />}
         title="Your technology. Our expertise. Your business growth."
         lead="Bring software engineering, AI development, cloud infrastructure and ongoing IT support together under one delivery plan."
       >
@@ -48,8 +50,9 @@ export default function WhyPage() {
           />
           <div className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
             <ul className="divide-y divide-line">
-              {comparison.map((row) => (
-                <li key={row.with} className="grid sm:grid-cols-2">
+              {comparison.map((row, i) => (
+                <li key={row.with}>
+                <Reveal delay={i * 90} from={i % 2 ? "right" : "left"} className="grid sm:grid-cols-2">
                   <div className="px-5 py-4">
                     <p className="flex items-center gap-2 text-sm font-bold text-navy"><X aria-hidden className="size-4" />Fragmented IT</p>
                     <p className="mt-2 text-sm text-slate-text">{row.without}</p>
@@ -58,6 +61,7 @@ export default function WhyPage() {
                     <p className="flex items-center gap-2 text-sm font-bold text-royal"><Check aria-hidden className="size-4" />With QuantumPath</p>
                     <p className="mt-2 text-sm text-slate-text">{row.with}</p>
                   </div>
+                </Reveal>
                 </li>
               ))}
             </ul>

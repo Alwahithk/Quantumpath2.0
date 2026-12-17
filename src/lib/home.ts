@@ -1,9 +1,8 @@
 /**
  * Homepage content: hero slides and the "Our approach" points.
  *
- * Slide images live in public/images/hero/. To use a photo instead of the
- * illustration, put the file there (e.g. ai.jpg, ideally 1200×1000 or larger)
- * and change `image.src` below. Keep `image.alt` describing what the picture shows.
+ * Photos live in public/images/photos/ (free-licence photos from Unsplash, cropped 6:5).
+ * To swap one, replace the file or change `image.src`, and keep `image.alt` describing the picture.
  */
 export type HeroSlide = {
   id: string;
@@ -26,7 +25,7 @@ export const heroSlides: HeroSlide[] = [
     text: "Assistants, document processing and intelligent workflows designed around your data and your business rules.",
     primary: { label: "Explore AI Solutions", href: "/services/generative-ai-development" },
     secondary: { label: "Book a Consultation", href: "/contact?topic=consultation#enquiry" },
-    image: { src: "/images/hero/ai.svg", alt: "Illustration of an AI assistant answering questions from business documents" },
+    image: { src: "/images/photos/ai.jpg", alt: "A human profile overlaid with a glowing circuit board, representing artificial intelligence" },
   },
   {
     id: "software",
@@ -36,7 +35,7 @@ export const heroSlides: HeroSlide[] = [
     text: "From internal tools to customer-facing products, we design, build and maintain software that fits how you work.",
     primary: { label: "View Software Services", href: "/services" },
     secondary: { label: "Discuss Your Project", href: "/contact#enquiry" },
-    image: { src: "/images/hero/software.svg", alt: "Illustration of a web dashboard and a mobile app" },
+    image: { src: "/images/photos/engineers.jpg", alt: "Two software engineers writing code at their monitors" },
   },
   {
     id: "cloud",
@@ -46,7 +45,7 @@ export const heroSlides: HeroSlide[] = [
     text: "Deployment, access control, monitoring, backups and cost reviews, run by the team that builds your software.",
     primary: { label: "Explore Cloud Solutions", href: "/cloud-solutions" },
     secondary: { label: "Talk to a Cloud Expert", href: "/contact?topic=consultation#enquiry" },
-    image: { src: "/images/hero/cloud.svg", alt: "Illustration of connected cloud servers with monitoring charts" },
+    image: { src: "/images/photos/cloud.jpg", alt: "Network cables connected to servers in a data centre" },
   },
   {
     id: "security",
@@ -56,7 +55,7 @@ export const heroSlides: HeroSlide[] = [
     text: "Vulnerability management, server and email administration and day-to-day IT support for growing businesses.",
     primary: { label: "See Security Services", href: "/services/cybersecurity" },
     secondary: { label: "Request Support", href: "/contact?reason=support#enquiry" },
-    image: { src: "/images/hero/security.svg", alt: "Illustration of a shield protecting a network of devices" },
+    image: { src: "/images/photos/security.jpg", alt: "A padlock resting on a laptop keyboard, representing cybersecurity" },
   },
 ];
 
@@ -65,3 +64,39 @@ export const approach = [
   { title: "Create", text: "Short build cycles you can review along the way, with AI, cloud and security built in from day one." },
   { title: "Run", text: "After launch we monitor, maintain and keep improving, so the software keeps paying back." },
 ];
+
+/** AWS and Microsoft Azure infrastructure showcase (home page and Cloud Solutions). */
+export const infraShowcase = [
+  {
+    id: "aws",
+    platform: "Amazon Web Services",
+    title: "AWS infrastructure",
+    text: "EC2, VPC networking, S3, RDS and IAM set up to a documented standard, then monitored, patched and cost-reviewed every month.",
+    points: ["Landing zones and VPC design", "Auto-scaling and load balancing", "Backups, recovery and CloudWatch alerts"],
+    image: { src: "/images/photos/aws-infra.jpg", alt: "Aisle of server racks in a data centre" },
+    href: "/contact?service=AWS%20Cloud%20Management#enquiry",
+  },
+  {
+    id: "azure",
+    platform: "Microsoft Azure",
+    title: "Microsoft Azure & 365 infrastructure",
+    text: "Azure virtual machines, networking, Entra ID and Microsoft 365 administered securely, with policies, monitoring and recovery in place.",
+    points: ["Resource groups, VNets and policies", "Entra ID, MFA and conditional access", "Azure Monitor, Backup and Site Recovery"],
+    image: { src: "/images/photos/azure-infra.jpg", alt: "Server cabinets connected with blue network cabling" },
+    href: "/contact?service=Microsoft%20Azure%20Management#enquiry",
+  },
+] as const;
+
+/** "Our team" message, as described by QuantumPath. Keep these claims accurate. */
+export const team = {
+  eyebrow: "Our team",
+  title: "A new company. An experienced team.",
+  lead: "QuantumPath is new, but the people behind it are not. Your projects are handled by professional, certified engineers who have spent 5+ years in the field building software and running cloud infrastructure.",
+  points: [
+    "Certified engineers for cloud, infrastructure and security",
+    "5+ years of hands-on field experience",
+    "AWS and Microsoft Azure environments built and managed",
+  ],
+  image: { src: "/images/photos/team.jpg", alt: "A team of engineers working together around laptops" },
+  years: 5,
+} as const;

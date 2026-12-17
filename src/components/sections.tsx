@@ -30,7 +30,7 @@ export function CapabilityGrid() {
     <ul className="grid gap-5 lg:grid-cols-12">
       {serviceGroups.map(({ id, title, description, icon: Icon, services }, i) => (
         <li key={id} className={spans[i]}>
-          <Reveal delay={i * 70} className="card card-hover group flex h-full flex-col p-7 sm:p-8">
+          <Reveal delay={i * 70} className="card card-hover card-glow group flex h-full flex-col p-7 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <IconTile>
                 <Icon aria-hidden className="size-6" strokeWidth={1.8} />
@@ -94,7 +94,7 @@ export function EngagementModels() {
     <ul className="grid gap-5 md:grid-cols-3">
       {engagements.map(({ icon: Icon, title, text, points, href, cta }, i) => (
         <li key={title}>
-          <Reveal delay={i * 80} className="flex h-full flex-col rounded-2xl border border-line bg-white p-7">
+          <Reveal delay={i * 80} from="zoom" className="card-glow flex h-full flex-col rounded-2xl border border-line bg-white p-7 transition duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)]">
             <Icon aria-hidden className="size-7 text-electric" strokeWidth={1.7} />
             <h3 className="mt-5 text-[20px] font-extrabold">{title}</h3>
             <p className="mt-2.5 text-[15px] leading-relaxed text-slate-text">{text}</p>
@@ -120,7 +120,7 @@ export function EngagementModels() {
 export function ServiceCard({ service }: { service: Service }) {
   const Icon = service.icon;
   return (
-    <article className="card card-hover group relative flex h-full flex-col p-7">
+    <article className="card card-hover card-glow group relative flex h-full flex-col p-7">
       <IconTile>
         <Icon aria-hidden className="size-6" strokeWidth={1.8} />
       </IconTile>
@@ -156,7 +156,7 @@ export function PlatformMark({ platform, size = "md" }: { platform: CloudPlatfor
 /** Platform card: what we actually manage on that provider (the shared lifecycle is shown once, elsewhere). */
 export function CloudPlatformCard({ platform }: { platform: CloudPlatform }) {
   return (
-    <article className="card card-hover flex h-full flex-col overflow-hidden">
+    <article className="card card-hover card-glow flex h-full flex-col">
       <div aria-hidden className="h-1 w-full" style={{ background: platform.accent }} />
       <div className="px-7 pt-7">
         <div className="flex items-center gap-4">

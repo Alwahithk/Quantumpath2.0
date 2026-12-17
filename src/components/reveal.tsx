@@ -2,8 +2,18 @@
 
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
 
-/** Subtle fade-up when an element scrolls into view. Content stays visible without JS. */
-export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+/** Fade in when an element scrolls into view (up, from the side, or zoom). Content stays visible without JS. */
+export function Reveal({
+  children,
+  delay = 0,
+  className = "",
+  from = "up",
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+  from?: "up" | "left" | "right" | "zoom";
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -25,7 +35,7 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${visible ? "reveal-animate" : ""} ${className}`} style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}>
+    <div ref={ref} data-from={from} className={`reveal ${visible ? "reveal-animate" : ""} ${className}`} style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}>
       {children}
     </div>
   );

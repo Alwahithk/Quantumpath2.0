@@ -1,11 +1,19 @@
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
-import { PageHero, Button, IconTile } from "@/components/ui";
+import { PageHero, Button, IconTile, HeroImage } from "@/components/ui";
 import { CtaSection, ServiceCard, PlatformMark } from "@/components/sections";
 import { services, getService, cloudPlatforms, relatedServices, serviceEnquiryHref, serviceCategories } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
+import { Reveal } from "@/components/reveal";
+
+const categoryPhotos = {
+  software: { src: "/images/photos/engineers.jpg", alt: "Two software engineers writing code at their monitors" },
+  ai: { src: "/images/photos/ai.jpg", alt: "A human profile overlaid with a glowing circuit board, representing artificial intelligence" },
+  infrastructure: { src: "/images/photos/cloud.jpg", alt: "Network cables connected to servers in a data centre" },
+  security: { src: "/images/photos/security.jpg", alt: "A padlock resting on a laptop keyboard, representing cybersecurity" },
+} as const;
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -47,6 +55,7 @@ export default async function ServiceDetailPage({ params }: Params) {
       <PageHero
         crumbs={[{ label: "Services", href: "/services" }, { label: service.shortTitle }]}
         eyebrow={category?.title}
+        visual={<HeroImage {...categoryPhotos[service.category]} priority />}
         title={service.headline ?? service.title}
         lead={service.intro}
       >
@@ -71,15 +80,15 @@ export default async function ServiceDetailPage({ params }: Params) {
               {service.overview ?? "Services can be taken individually or combined into an ongoing managed arrangement. The exact scope is agreed with you before any work begins."}
             </p>
             <div className="mt-8 grid gap-4">
-              {service.focus.map((f) => (
-                <div key={f.title} className="rounded-2xl border border-line bg-mist/60 p-5">
+              {service.focus.map((f, i) => (
+                <Reveal key={f.title} delay={i * 90} from="left" className="rounded-2xl border border-line bg-mist/60 p-5">
                   <h3 className="text-[16.5px] font-bold">{f.title}</h3>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-slate-text">{f.text}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
-          <div className="card self-start p-7 sm:p-9">
+          <Reveal from="right" className="card self-start p-7 sm:p-9">
             <h3 className="font-display text-[13px] font-bold tracking-[0.16em] text-electric uppercase">Capabilities</h3>
             <ul className="mt-5 divide-y divide-line">
               {service.capabilities.map((c) => (
@@ -91,7 +100,7 @@ export default async function ServiceDetailPage({ params }: Params) {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -100,9 +109,11 @@ export default async function ServiceDetailPage({ params }: Params) {
           <div className="container-qp">
             <h2 id="benefits-title" className="text-3xl font-extrabold">Business benefits</h2>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {service.benefits.map((benefit) => (
-                <li key={benefit} className="card flex gap-3 p-5 font-semibold">
-                  <Check aria-hidden className="size-5 shrink-0 text-royal" />{benefit}
+              {service.benefits.map((benefit, i) => (
+                <li key={benefit}>
+                  <Reveal delay={i * 80} from="zoom" className="card card-glow card-hover flex h-full gap-3 p-5 font-semibold">
+                    <Check aria-hidden className="size-5 shrink-0 text-royal" />{benefit}
+                  </Reveal>
                 </li>
               ))}
             </ul>

@@ -132,3 +132,141 @@
 .reveal-animate:focus-within {
   animation: none;
 }
+.reveal-animate[data-from="left"] { animation-name: fade-left; }
+.reveal-animate[data-from="right"] { animation-name: fade-right; }
+.reveal-animate[data-from="zoom"] { animation-name: zoom-in; }
+
+/* Keyframes used by the classes below (kept outside @theme so they are always emitted). */
+@keyframes fade-left {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fade-right {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes zoom-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes pulse-node {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+
+/* ---------- Scroll-linked motion (progressive: only where the browser supports scroll timelines) ---------- */
+
+/* Thin progress bar at the top of the page that fills as you scroll. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--color-royal), var(--color-cyan));
+  pointer-events: none;
+}
+
+/* Panels: rounded section cards that grow and settle into place as they scroll in. */
+.panel {
+  @apply relative overflow-hidden rounded-[32px] border border-line bg-white;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+    .scroll-panel {
+      animation: panel-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .scroll-parallax {
+      animation: parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .scroll-parallax-slow {
+      animation: parallax-slow linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .scroll-fade {
+      animation: scroll-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+    .scroll-spin {
+      animation: scroll-spin linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@keyframes grow-x { to { transform: scaleX(1); } }
+@keyframes panel-in {
+  from { opacity: 0.2; transform: translateY(60px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes parallax {
+  from { transform: translateY(48px); }
+  to { transform: translateY(-48px); }
+}
+@keyframes parallax-slow {
+  from { transform: translateY(24px); }
+  to { transform: translateY(-24px); }
+}
+@keyframes scroll-fade {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scroll-spin {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(12deg); }
+}
+
+/* Endless band of capability names. Pauses on hover; collapses to still under reduced motion. */
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Accent line that draws across the top of a card on hover/focus. */
+.card-glow {
+  position: relative;
+  overflow: hidden;
+}
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 1;
+  background: linear-gradient(90deg, var(--color-royal), var(--color-cyan));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-glow:hover::before,
+.card-glow:focus-within::before {
+  transform: scaleX(1);
+}
+
+/* Network backdrop in dark heroes. */
+.net-line {
+  stroke-dasharray: 4 10;
+  animation: dash 4s linear infinite;
+}
+.net-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-node 3.2s ease-in-out infinite;
+}

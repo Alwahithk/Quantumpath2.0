@@ -1,10 +1,11 @@
 import { Network, KeyRound, Activity, DatabaseBackup, Gauge, CloudUpload } from "lucide-react";
-import { PageHero, Button, SectionHeading } from "@/components/ui";
+import { PageHero, Button, SectionHeading, HeroImage } from "@/components/ui";
 import { CloudPlatformCard, CtaSection } from "@/components/sections";
 import { Reveal } from "@/components/reveal";
 import { cloudPlatforms } from "@/lib/services";
 import { consultationHref } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { InfraShowcase } from "@/components/showcase";
 
 export const metadata = pageMetadata({
   title: "Cloud Solutions: AWS, Google Cloud & Microsoft Azure",
@@ -27,6 +28,7 @@ export default function CloudSolutionsPage() {
     <>
       <PageHero
         crumbs={[{ label: "Cloud Solutions" }]}
+        visual={<HeroImage src="/images/photos/cloud.jpg" alt="Network cables connected to servers in a data centre" priority />}
         title="One technology partner. Three major cloud platforms."
         lead="We deploy and operate cloud environments for software applications, AI workloads and business systems on AWS, Google Cloud and Microsoft Azure. Our scope includes scalable deployment, secure access, monitoring and ongoing optimization."
       >
@@ -61,6 +63,10 @@ export default function CloudSolutionsPage() {
         </div>
       </section>
 
+      <div className="border-t border-line">
+        <InfraShowcase />
+      </div>
+
       <section aria-labelledby="lifecycle-title" className="relative overflow-hidden bg-navy py-20 text-white sm:py-28">
         <div aria-hidden className="grid-bg absolute inset-0 opacity-25" />
         <div aria-hidden className="absolute -right-40 -bottom-40 size-[520px] rounded-full bg-royal/40 blur-3xl" />
@@ -70,11 +76,13 @@ export default function CloudSolutionsPage() {
             The same six-stage standard on every platform
           </h2>
           <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-            {lifecycle.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="bg-navy p-7">
-                <Icon aria-hidden className="size-6 text-cyan" strokeWidth={1.8} />
-                <h3 className="mt-4 text-[18px] font-bold text-white">{title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/70">{text}</p>
+            {lifecycle.map(({ icon: Icon, title, text }, i) => (
+              <li key={title} className="bg-navy">
+                <Reveal delay={i * 80} from="zoom" className="group h-full p-7 transition-colors duration-300 hover:bg-white/[0.04]">
+                  <Icon aria-hidden className="size-6 text-cyan transition-transform duration-300 group-hover:-translate-y-0.5" strokeWidth={1.8} />
+                  <h3 className="mt-4 text-[18px] font-bold text-white">{title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-white/70">{text}</p>
+                </Reveal>
               </li>
             ))}
           </ul>
